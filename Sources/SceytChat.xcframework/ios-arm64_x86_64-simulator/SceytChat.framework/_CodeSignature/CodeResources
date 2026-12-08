@@ -66,7 +66,7 @@
 		</data>
 		<key>Headers/SCTChatClient.h</key>
 		<data>
-		5CagdRaRJDAMMIadwnGiZ5H445E=
+		uxMyEn+RWvUiPVYZfSiggMumqvk=
 		</data>
 		<key>Headers/SCTChatClientDelegate.h</key>
 		<data>
@@ -79,6 +79,10 @@
 		<key>Headers/SCTError.h</key>
 		<data>
 		5dG0f2O3XA7KUyCb8BuEfxrYkUU=
+		</data>
+		<key>Headers/SCTFileEncryption.h</key>
+		<data>
+		cXlbWnoWnnAhPNK4Bqo7rg/hbek=
 		</data>
 		<key>Headers/SCTForwardingDetails.h</key>
 		<data>
@@ -95,6 +99,10 @@
 		<key>Headers/SCTMarker.h</key>
 		<data>
 		G+6HowaL05a7TeB3xfM4lPTX6h8=
+		</data>
+		<key>Headers/SCTMediaDownload.h</key>
+		<data>
+		430bv02FoR6DRayYrPttfZeD/jQ=
 		</data>
 		<key>Headers/SCTMember.h</key>
 		<data>
@@ -220,9 +228,13 @@
 		<data>
 		xcOlfTFyqqbmQQDvSfp8MtVelks=
 		</data>
+		<key>Headers/SCTTelemetryBatch.h</key>
+		<data>
+		ixYjIH7TXkqrcWX0XRt7XmUX6D0=
+		</data>
 		<key>Headers/SCTTypes.h</key>
 		<data>
-		5p4RsNDhtzZQperWn9ED3LxFlgg=
+		fl0CwtSrC7QkretSAxXye5ZpgrU=
 		</data>
 		<key>Headers/SCTUnreadMentionsListQuery.h</key>
 		<data>
@@ -250,11 +262,11 @@
 		</data>
 		<key>Headers/SceytChat.h</key>
 		<data>
-		4g20JISct527my7zc3iU/n6XYPM=
+		XOGSyeZwPTy24zG2a6xI4SUOaJk=
 		</data>
 		<key>Info.plist</key>
 		<data>
-		jKIX5515EuvXkB6WnUix7JVxrQk=
+		HSyaX6if4SGstCgh8W4gNuJ7VhA=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -380,7 +392,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			qoukAcA5ngW92CBJGl7iF7vnX2wdn+Qek/G93fasskA=
+			wWP2bqUbs9UqchiLunSeMQkTkKWv3Es5nIR8G9kSiTI=
 			</data>
 		</dict>
 		<key>Headers/SCTChatClientDelegate.h</key>
@@ -402,6 +414,13 @@
 			<key>hash2</key>
 			<data>
 			8GaS15ogasJUuS7ag1WYpIcs0aa6x26uXjFkOXLlrXw=
+			</data>
+		</dict>
+		<key>Headers/SCTFileEncryption.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			zOWzXSJMebUF038wuX074vqAluIhhuyAZP0FgTbO5Tw=
 			</data>
 		</dict>
 		<key>Headers/SCTForwardingDetails.h</key>
@@ -430,6 +449,13 @@
 			<key>hash2</key>
 			<data>
 			s0NCJCcwJrwb4hU4gwHGUxv2x4Lj/2noK/fTMynWPIU=
+			</data>
+		</dict>
+		<key>Headers/SCTMediaDownload.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			DBLCEGPHt3N0KaUJKrLnh4TpeegVfMusMsKkbkAMuQw=
 			</data>
 		</dict>
 		<key>Headers/SCTMember.h</key>
@@ -649,11 +675,18 @@
 			reQDzw7inGeCdsHehF5P/w8eCQZugwKexMeKrKGvTlo=
 			</data>
 		</dict>
+		<key>Headers/SCTTelemetryBatch.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			mEmsXatv62eCyuwAxowB+vE722meAUkn+51ZL2ciSDk=
+			</data>
+		</dict>
 		<key>Headers/SCTTypes.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			ObviAVhe1P2s00NoQsOOo1oB8ZWg88dX7Wud8JYyoeI=
+			l2gYh9Eqox4zyUOLTtw69Ni2i2zTysU4P5RJRQBXVCQ=
 			</data>
 		</dict>
 		<key>Headers/SCTUnreadMentionsListQuery.h</key>
@@ -702,7 +735,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			INgv6D+Wq5NGVogZ1E2uT8p6JjND+m7N5OL8mAM7B8Y=
+			b1H2P/N18ifoqPnCgTJ9xeoltehm/v6eY0sO2qin0eg=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>

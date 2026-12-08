@@ -29,6 +29,8 @@ FOUNDATION_EXPORT const unsigned char SceytChat_iOSVersionString[];
 #import "SCTPresence.h"
 #import "SCTAttachment.h"
 #import "SCTChatClient.h"
+#import "SCTFileEncryption.h"
+#import "SCTMediaDownload.h"
 #import "SCTLinkDetails.h"
 #import "SCTUserSettings.h"
 #import "SCTChannelEvent.h"
@@ -71,3 +73,4 @@ FOUNDATION_EXPORT const unsigned char SceytChat_iOSVersionString[];
 #import "SCTPinnedMessage.h"
 #import "SCTPinnedMessagesListQuery.h"
 #import "SCTSDPData.h"
+#import "SCTTelemetryBatch.h"

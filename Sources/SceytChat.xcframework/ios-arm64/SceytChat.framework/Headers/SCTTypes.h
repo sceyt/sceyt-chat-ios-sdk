@@ -53,6 +53,7 @@
 @class SCTMetaFilter;
 @class SCTTurnServer;
 @class SCTSignalCall;
+@class SCTTelemetryBatch;
 @class SCTCallDetailRecord;
 @class SCTCDRParticipant;
 @class SCTCDRListQuery;
@@ -364,6 +365,104 @@ typedef NS_ENUM(NSInteger, SCTIceCandidateTcpType) {
     SCTIceCandidateTcpTypeSO = 2,
 }NS_SWIFT_NAME(IceCandidateTcpType);
 
+//MARK: - Call Telemetry Enums
+typedef NS_ENUM(NSInteger, SCTClientPlatform) {
+    SCTClientPlatformUnspecified = 0,
+    SCTClientPlatformWeb = 1,
+    SCTClientPlatformIos = 2,
+    SCTClientPlatformAndroid = 3,
+}NS_SWIFT_NAME(TelemetryBatch.ClientPlatform);
+
+typedef NS_ENUM(NSInteger, SCTNetworkType) {
+    SCTNetworkTypeUnspecified = 0,
+    SCTNetworkTypeWifi = 1,
+    SCTNetworkTypeCellular = 2,
+    SCTNetworkTypeEthernet = 3,
+    SCTNetworkTypeVpn = 4,
+    SCTNetworkTypeOther = 5,
+    SCTNetworkTypeNone = 6,
+}NS_SWIFT_NAME(TelemetryBatch.NetworkType);
+
+typedef NS_ENUM(NSInteger, SCTStreamKind) {
+    SCTStreamKindUnspecified = 0,
+    SCTStreamKindAudioOutbound = 1,
+    SCTStreamKindAudioInbound = 2,
+    SCTStreamKindVideoOutbound = 3,
+    SCTStreamKindVideoInbound = 4,
+    /// The selected candidate pair.
+    SCTStreamKindPath = 5,
+}NS_SWIFT_NAME(TelemetryBatch.StreamKind);
+
+/// W3C webrtc-stats fields, as integers. Units: µs for times and delays, ms for durations,
+/// ×1000 for fps, ×1e6 for audio energy and fractions.
+typedef NS_ENUM(NSInteger, SCTStatField) {
+    SCTStatFieldUnspecified = 0,
+
+    // outbound-rtp (audio and video)
+    SCTStatFieldPacketsSent = 1,
+    SCTStatFieldBytesSent = 2,
+    SCTStatFieldRetransmittedPacketsSent = 3,
+    SCTStatFieldRetransmittedBytesSent = 4,
+    SCTStatFieldNackReceived = 5,
+    SCTStatFieldPliReceived = 6,
+    SCTStatFieldFirReceived = 7,
+    SCTStatFieldTargetBitrate = 8,
+    // outbound-rtp video
+    SCTStatFieldFramesEncoded = 10,
+    SCTStatFieldFramesSent = 11,
+    SCTStatFieldTotalEncodeTime = 12,
+    SCTStatFieldQualityLimitationReason = 13,
+    SCTStatFieldQualityLimitationResolutionChanges = 14,
+
+    // remote-inbound-rtp
+    SCTStatFieldRemoteRoundTripTime = 20,
+    SCTStatFieldRemoteFractionLost = 21,
+    SCTStatFieldRemotePacketsLost = 22,
+    SCTStatFieldRemoteJitter = 23,
+
+    // inbound-rtp (audio and video)
+    SCTStatFieldPacketsReceived = 30,
+    SCTStatFieldPacketsLost = 31,
+    SCTStatFieldJitter = 32,
+    SCTStatFieldBytesReceived = 33,
+    SCTStatFieldJitterBufferDelay = 34,
+    SCTStatFieldJitterBufferEmittedCount = 35,
+    SCTStatFieldNackSent = 36,
+    SCTStatFieldPliSent = 37,
+    // inbound-rtp audio
+    SCTStatFieldTotalSamplesReceived = 40,
+    SCTStatFieldConcealedSamples = 41,
+    SCTStatFieldConcealmentEvents = 42,
+    SCTStatFieldTotalAudioEnergy = 43,
+    // inbound-rtp video
+    SCTStatFieldFramesReceived = 50,
+    SCTStatFieldFramesDecoded = 51,
+    SCTStatFieldFramesDropped = 52,
+    SCTStatFieldFreezeCount = 53,
+    SCTStatFieldTotalFreezesDuration = 54,
+
+    // both directions, video
+    SCTStatFieldFrameWidth = 60,
+    SCTStatFieldFrameHeight = 61,
+    SCTStatFieldFramesPerSecond = 62,
+
+    // candidate-pair (SCTStreamKindPath)
+    SCTStatFieldCurrentRoundTripTime = 70,
+    SCTStatFieldAvailableOutgoingBitrate = 71,
+    SCTStatFieldPathBytesSent = 72,
+    SCTStatFieldPathBytesReceived = 73,
+}NS_SWIFT_NAME(TelemetryBatch.StatField);
+
+typedef NS_ENUM(NSInteger, SCTTelemetryRejectReason) {
+    SCTTelemetryRejectReasonUnspecified = 0,
+    SCTTelemetryRejectReasonMalformed = 1,
+    SCTTelemetryRejectReasonTooLarge = 2,
+    /// Older than the server's resend window.
+    SCTTelemetryRejectReasonTooOld = 3,
+    /// Telemetry is off for this app.
+    SCTTelemetryRejectReasonDisabled = 4,
+}NS_SWIFT_NAME(TelemetryBatch.RejectReason);
+
 typedef NS_ENUM(NSInteger, SCTPinType) {
     SCTPinTypeShared = 0,
     SCTPinTypePersonal = 1,
@@ -453,6 +552,13 @@ typedef void(^SCTSignalCompletion)(SCTSignal * _Nullable, SCTError * _Nullable)
 NS_SWIFT_NAME(SignalCompletion);
 typedef void(^SCTLinkDetailsCompletion)(SCTLinkDetails * _Nullable, SCTError * _Nullable)
 NS_SWIFT_NAME(LinkDetailsCompletion);
+/// The outcome of a call telemetry batch, one of:
+/// - `accepted` is YES: the server took the batch; it can be deleted on the device.
+/// - `accepted` is NO and `error` is nil: the server rejected the batch for `rejectReason`; never resend it.
+/// - `error` is set: the batch was not acknowledged (not connected, already pending, too large,
+///   a timeout or a disconnect).
+typedef void(^SCTTelemetryAckCompletion)(BOOL accepted, SCTTelemetryRejectReason rejectReason, SCTError * _Nullable error)
+NS_SWIFT_NAME(TelemetryAckCompletion);
 
 @class SCTUnreadMentionsListQuery;
 typedef void(^SCTUnreadMentionsListQueryCompletion)(SCTUnreadMentionsListQuery * _Nonnull, NSArray<NSNumber *> * _Nullable messageIds, SCTError * _Nullable)
