@@ -36,6 +36,10 @@
 		<data>
 		RbYVuNUVQXAqHr4aESNL6QHDXsY=
 		</data>
+		<key>Headers/SCTCallDiagnosticsBatch.h</key>
+		<data>
+		uTOGxwk2ZkBRHQG9EaDHEWg7LnQ=
+		</data>
 		<key>Headers/SCTChangedVotes.h</key>
 		<data>
 		YpNYiBUiwG/06gbyryuOaJobuV8=
@@ -66,7 +70,7 @@
 		</data>
 		<key>Headers/SCTChatClient.h</key>
 		<data>
-		uxMyEn+RWvUiPVYZfSiggMumqvk=
+		ju+awCVXj7H3ahq1RH2BW03ml6M=
 		</data>
 		<key>Headers/SCTChatClientDelegate.h</key>
 		<data>
@@ -234,7 +238,7 @@
 		</data>
 		<key>Headers/SCTTypes.h</key>
 		<data>
-		fl0CwtSrC7QkretSAxXye5ZpgrU=
+		7R0H/VP5gRXbyoUwmFIdqfp7a/k=
 		</data>
 		<key>Headers/SCTUnreadMentionsListQuery.h</key>
 		<data>
@@ -262,7 +266,7 @@
 		</data>
 		<key>Headers/SceytChat.h</key>
 		<data>
-		XOGSyeZwPTy24zG2a6xI4SUOaJk=
+		8CIq6qjpQ92euzks88r10j0hR8g=
 		</data>
 		<key>Info.plist</key>
 		<data>
@@ -339,6 +343,13 @@
 			YuF7C41IiwFQGnAhbVOfLev41uOpuqVA4V8F3cjURqY=
 			</data>
 		</dict>
+		<key>Headers/SCTCallDiagnosticsBatch.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			lchqwwJM0w5RR+3+hv7TKn+KtG63nONrER/erMwu4C4=
+			</data>
+		</dict>
 		<key>Headers/SCTChangedVotes.h</key>
 		<dict>
 			<key>hash2</key>
@@ -392,7 +403,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			wWP2bqUbs9UqchiLunSeMQkTkKWv3Es5nIR8G9kSiTI=
+			6MYu0IKObB3DRG0+pivN+l+ToThQFIa84iLDjF540H4=
 			</data>
 		</dict>
 		<key>Headers/SCTChatClientDelegate.h</key>
@@ -686,7 +697,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			l2gYh9Eqox4zyUOLTtw69Ni2i2zTysU4P5RJRQBXVCQ=
+			GkKKhYf8mX95e10vhV/vV8bfoX4+6buogay3gbWwPCo=
 			</data>
 		</dict>
 		<key>Headers/SCTUnreadMentionsListQuery.h</key>
@@ -735,7 +746,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			b1H2P/N18ifoqPnCgTJ9xeoltehm/v6eY0sO2qin0eg=
+			vvxIZWyG7TXlIFWp8hsKJfv7ok3Yj7D7ZnGoSiZ8IFg=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>

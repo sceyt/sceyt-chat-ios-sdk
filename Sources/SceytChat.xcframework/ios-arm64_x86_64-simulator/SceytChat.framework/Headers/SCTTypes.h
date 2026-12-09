@@ -54,6 +54,7 @@
 @class SCTTurnServer;
 @class SCTSignalCall;
 @class SCTTelemetryBatch;
+@class SCTCallDiagnosticsBatch;
 @class SCTCallDetailRecord;
 @class SCTCDRParticipant;
 @class SCTCDRListQuery;
@@ -393,8 +394,8 @@ typedef NS_ENUM(NSInteger, SCTStreamKind) {
     SCTStreamKindPath = 5,
 }NS_SWIFT_NAME(TelemetryBatch.StreamKind);
 
-/// W3C webrtc-stats fields, as integers. Units: µs for times and delays, ms for durations,
-/// ×1000 for fps, ×1e6 for audio energy and fractions.
+/// WebRTC stats and the SDK-configured video frame rate, as integers. Units: µs for times and
+/// delays, ms for durations, ×1000 for fps, ×1e6 for audio energy and fractions.
 typedef NS_ENUM(NSInteger, SCTStatField) {
     SCTStatFieldUnspecified = 0,
 
@@ -445,6 +446,8 @@ typedef NS_ENUM(NSInteger, SCTStatField) {
     SCTStatFieldFrameWidth = 60,
     SCTStatFieldFrameHeight = 61,
     SCTStatFieldFramesPerSecond = 62,
+    /// The stream's configured target frame rate, ×1000. Video MOS assumes 20 fps when it is missing.
+    SCTStatFieldTargetFramesPerSecond = 63,
 
     // candidate-pair (SCTStreamKindPath)
     SCTStatFieldCurrentRoundTripTime = 70,
@@ -462,6 +465,147 @@ typedef NS_ENUM(NSInteger, SCTTelemetryRejectReason) {
     /// Telemetry is off for this app.
     SCTTelemetryRejectReasonDisabled = 4,
 }NS_SWIFT_NAME(TelemetryBatch.RejectReason);
+
+//MARK: - Call Diagnostics Enums
+typedef NS_ENUM(NSInteger, SCTTelemetryLevel) {
+    SCTTelemetryLevelUnspecified = 0,
+    SCTTelemetryLevelDebug = 1,
+    SCTTelemetryLevelInfo = 2,
+    SCTTelemetryLevelWarning = 3,
+    SCTTelemetryLevelError = 4,
+}NS_SWIFT_NAME(CallDiagnosticsBatch.Level);
+
+/// The v1 event catalog. Numbers are grouped by category; the catalog fixes each name's
+/// category and payload, and whether it carries an outcome.
+typedef NS_ENUM(NSInteger, SCTCallEventName) {
+    SCTCallEventNameUnspecified = 0,
+
+    // Lifecycle (with an outcome)
+    /// The shared WebSocket connecting or reconnecting.
+    SCTCallEventNameChatConnect = 1,
+    SCTCallEventNameCallCreate = 2,
+    /// Join request to join response (gets the call session id).
+    SCTCallEventNameCallJoin = 3,
+    /// Offer to answer applied.
+    SCTCallEventNameNegotiation = 4,
+    /// ICE checking to connected.
+    SCTCallEventNameIceConnect = 5,
+    /// Connected to the first audio or video decoded.
+    SCTCallEventNameFirstMedia = 6,
+    SCTCallEventNameReconnect = 7,
+    /// Mute or unmute.
+    SCTCallEventNameMicChange = 8,
+    /// Camera on or off.
+    SCTCallEventNameCameraChange = 9,
+    SCTCallEventNameScreenShareChange = 10,
+    /// P2P to SFU or back.
+    SCTCallEventNameMediaFlowSwitch = 11,
+    /// The microphone or camera permission.
+    SCTCallEventNameMediaPermission = 12,
+    /// The last event of the join attempt; its payload is `SCTCallDiagnosticEndInfo`.
+    SCTCallEventNameJoinAttemptEnded = 13,
+
+    // Signals
+    /// Outcome: acknowledged, error, timeout, or blocked on the device.
+    SCTCallEventNameSignalSent = 20,
+    /// Outcome: applied, or a failure with the reason it was ignored.
+    SCTCallEventNameSignalReceived = 21,
+
+    // Connection
+    SCTCallEventNameConnectionCreated = 30,
+    SCTCallEventNameConnectionClosed = 31,
+    SCTCallEventNamePeerConnectionState = 32,
+    SCTCallEventNameIceConnectionState = 33,
+    SCTCallEventNameIceGatheringDone = 34,
+    SCTCallEventNameIceCandidateError = 35,
+    SCTCallEventNameSelectedPathChanged = 36,
+    SCTCallEventNameDtlsState = 37,
+    /// Setting the local or remote description, with an outcome.
+    SCTCallEventNameSdpApplied = 38,
+
+    // Media and participants, as this client sees them
+    SCTCallEventNameLocalTrack = 40,
+    SCTCallEventNameRemoteTrack = 41,
+    SCTCallEventNameCodecChanged = 42,
+    /// Muted, video on and so on for a participant, and who changed it.
+    SCTCallEventNameParticipantMedia = 43,
+    SCTCallEventNameParticipantState = 44,
+    SCTCallEventNameCallState = 45,
+
+    // Environment
+    SCTCallEventNameNetworkChanged = 50,
+    SCTCallEventNameAppStateChanged = 51,
+    SCTCallEventNameDeviceChanged = 52,
+
+    // Telemetry about itself
+    SCTCallEventNameTelemetryDropped = 60,
+
+    /// An app event (call.trace).
+    SCTCallEventNameAppEvent = 70,
+
+    /// An unexpected SDK error not covered above.
+    SCTCallEventNameSdkError = 80,
+}NS_SWIFT_NAME(CallDiagnosticsBatch.EventName);
+
+typedef NS_ENUM(NSInteger, SCTCallOutcomeStatus) {
+    SCTCallOutcomeStatusUnspecified = 0,
+    SCTCallOutcomeStatusAttempt = 1,
+    SCTCallOutcomeStatusSuccess = 2,
+    SCTCallOutcomeStatusFailure = 3,
+    SCTCallOutcomeStatusCancelled = 4,
+}NS_SWIFT_NAME(CallDiagnosticsBatch.OutcomeStatus);
+
+typedef NS_ENUM(NSInteger, SCTCallCandidateType) {
+    SCTCallCandidateTypeUnspecified = 0,
+    SCTCallCandidateTypeHost = 1,
+    SCTCallCandidateTypeSrflx = 2,
+    SCTCallCandidateTypePrflx = 3,
+    SCTCallCandidateTypeRelay = 4,
+}NS_SWIFT_NAME(CallDiagnosticsBatch.CandidateType);
+
+typedef NS_ENUM(NSInteger, SCTCallAddressKind) {
+    SCTCallAddressKindUnspecified = 0,
+    SCTCallAddressKindPublic = 1,
+    SCTCallAddressKindPrivate = 2,
+    SCTCallAddressKindLinkLocal = 3,
+    SCTCallAddressKindMdns = 4,
+    SCTCallAddressKindLoopback = 5,
+}NS_SWIFT_NAME(CallDiagnosticsBatch.AddressKind);
+
+typedef NS_ENUM(NSInteger, SCTCallMediaKind) {
+    SCTCallMediaKindUnspecified = 0,
+    SCTCallMediaKindAudio = 1,
+    SCTCallMediaKindVideo = 2,
+}NS_SWIFT_NAME(CallDiagnosticsBatch.MediaKind);
+
+typedef NS_ENUM(NSInteger, SCTCallDeviceRole) {
+    SCTCallDeviceRoleUnspecified = 0,
+    SCTCallDeviceRoleMicrophone = 1,
+    SCTCallDeviceRoleSpeaker = 2,
+    SCTCallDeviceRoleCamera = 3,
+}NS_SWIFT_NAME(CallDiagnosticsBatch.DeviceRole);
+
+/// Why a join attempt ended.
+typedef NS_ENUM(NSInteger, SCTCallEndReason) {
+    SCTCallEndReasonUnspecified = 0,
+    // Seen by the client
+    SCTCallEndReasonLocalHangup = 1,
+    SCTCallEndReasonRemoteHangup = 2,
+    SCTCallEndReasonClosedByHost = 3,
+    SCTCallEndReasonNetworkLost = 4,
+    SCTCallEndReasonIceFailed = 5,
+    SCTCallEndReasonMediaPermissionDenied = 6,
+    SCTCallEndReasonRejected = 7,
+    SCTCallEndReasonNoAnswer = 8,
+    /// Any other error; the details go in the event's outcome error.
+    SCTCallEndReasonFailed = 9,
+    // Seen only by the server
+    SCTCallEndReasonTimedOut = 20,
+    SCTCallEndReasonRemoved = 21,
+    SCTCallEndReasonCallClosed = 22,
+    /// The client vanished, e.g. the app was killed.
+    SCTCallEndReasonClientGone = 23,
+}NS_SWIFT_NAME(CallDiagnosticsBatch.EndReason);
 
 typedef NS_ENUM(NSInteger, SCTPinType) {
     SCTPinTypeShared = 0,

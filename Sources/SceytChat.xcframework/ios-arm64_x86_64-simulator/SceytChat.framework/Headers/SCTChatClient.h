@@ -399,6 +399,15 @@ NS_SWIFT_NAME(sendSignal(_:completion:));
 - (void)sendCallTelemetry:(nonnull SCTTelemetryBatch *)batch completion:(nonnull SCTTelemetryAckCompletion)completion
 NS_SWIFT_NAME(sendCallTelemetry(_:completion:));
 
+/// Sends a batch of call events and diagnostic log lines and reports the server's acknowledgement.
+/// Each call is one attempt; the caller owns retries, the batch id and the send count.
+/// Fails without sending when the client is not connected, when a batch with the same id is
+/// already pending, or when the batch is 32,768 bytes or more.
+/// @param batch The diagnostics batch to send.
+/// @param completion The completion handler to call with the outcome.
+- (void)sendCallDiagnostics:(nonnull SCTCallDiagnosticsBatch *)batch completion:(nonnull SCTTelemetryAckCompletion)completion
+NS_SWIFT_NAME(sendCallDiagnostics(_:completion:));
+
 /// Deletes recent calls by session identifiers.
 /// @param sessionIds The session identifiers to delete from recent calls.
 /// @param completion The completion handler to call after execution.
